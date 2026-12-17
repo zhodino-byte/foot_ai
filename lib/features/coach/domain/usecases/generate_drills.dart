@@ -8,7 +8,7 @@ class GenerateDrills {
 
   GenerateDrills({required this.repository});
 
-  Future<List<Drill>> call(FootballPosition position, FocusArea focusArea) {
-    return repository.generateDrills(position: position, focusArea: focusArea);
+  Future<Drill> call(FootballPosition position, FocusArea focusArea) {
+    return repository.generateDrill(position: position, focusArea: focusArea);
   }
 }

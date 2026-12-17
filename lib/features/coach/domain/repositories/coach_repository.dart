@@ -3,7 +3,7 @@ import 'package:foot_ai/features/coach/domain/entities/focus_area.dart';
 import 'package:foot_ai/features/coach/domain/entities/football_position.dart';
 
 abstract interface class CoachRepository {
-  Future<List<Drill>> generateDrills({
+  Future<Drill> generateDrill({
     required FootballPosition position,
     required FocusArea focusArea,
   });
