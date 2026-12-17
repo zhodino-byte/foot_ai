@@ -1,3 +1,5 @@
+import 'package:foot_ai/core/error/failure.dart';
+import 'package:foot_ai/features/coach/presentation/widgets/error_view.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -10,7 +12,11 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
+      home: Scaffold(
+        body: SafeArea(
+          child: Center(child: ErrorView(type: FailureType.invalidResponse)),
+        ),
+      ),
     );
   }
 }
