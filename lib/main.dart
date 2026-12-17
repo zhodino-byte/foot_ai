@@ -1,4 +1,5 @@
 import 'package:foot_ai/core/error/failure.dart';
+import 'package:foot_ai/features/coach/presentation/pages/drill_generator_page.dart';
 import 'package:foot_ai/features/coach/presentation/widgets/error_view.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -13,9 +14,7 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return const MaterialApp(
       home: Scaffold(
-        body: SafeArea(
-          child: Center(child: ErrorView(type: FailureType.invalidResponse)),
-        ),
+        body: SafeArea(child: Center(child: DrillGeneratorPage())),
       ),
     );
   }
