@@ -13,7 +13,7 @@ enum FocusArea {
   blocking('Blocking'),
   tackling('Tackling');
 
-  const FocusArea(this.name);
+  const FocusArea(this.fullName);
 
-  final String name;
+  final String fullName;
 }

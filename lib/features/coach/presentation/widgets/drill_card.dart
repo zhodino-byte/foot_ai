@@ -19,8 +19,8 @@ class DrillCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '${drill.position.name} · '
-              '${drill.focusArea.name}',
+              '${drill.position.fullName} · '
+              '${drill.focusArea.fullName}',
               style: theme.textTheme.labelLarge?.copyWith(
                 color: theme.colorScheme.primary,
               ),

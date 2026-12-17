@@ -14,8 +14,8 @@ enum FootballPosition {
   ol('OL', 'Offensive Line'),
   dl('DL', 'Defensive Line');
 
-  const FootballPosition(this.code, this.name);
+  const FootballPosition(this.code, this.fullName);
 
   final String code;
-  final String name;
+  final String fullName;
 }

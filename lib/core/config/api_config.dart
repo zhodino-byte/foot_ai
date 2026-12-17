@@ -1,5 +1,6 @@
 class ApiConfig {
-  static const String endpoint = "https://openrouter.ai/api/v1/completions";
+  static const String endpoint =
+      "https://openrouter.ai/api/v1/chat/completions";
 
   static const String apiKey = String.fromEnvironment("LLM_KEY");
 

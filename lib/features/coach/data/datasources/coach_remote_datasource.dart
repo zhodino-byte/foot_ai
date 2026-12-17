@@ -1,14 +1,13 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:foot_ai/core/config/api_config.dart';
+import 'package:foot_ai/core/error/exceptions.dart';
+import 'package:foot_ai/features/coach/domain/entities/focus_area.dart';
+import 'package:foot_ai/features/coach/domain/entities/football_position.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:foot_ai/features/coach/data/models/drill.dart';
 import 'package:uuid/uuid.dart';
-
-import '../../../../core/config/api_config.dart';
-import '../../../../core/error/exceptions.dart';
-
-import '../../domain/entities/football_position.dart';
-import '../../domain/entities/focus_area.dart';
 
 class CoachRemoteDataSource {
   final Dio _dio;
@@ -39,27 +38,45 @@ class CoachRemoteDataSource {
             {
               'role': 'system',
               'content': '''
-You are an American football skills coach.
-Generate one practical and safe training drill.
-Use clear instructions and realistic training durations.
-Adapt the focus area to the player's position.
-Return a JSON object matching the provided schema.
-''',
+      You are an American football skills coach.
+      Generate one practical and safe training drill.
+      Use clear instructions and realistic training durations.
+      Adapt the focus area to the player's position.
+      Return a JSON object matching the provided schema.
+      ''',
             },
             {
               'role': 'user',
               'content':
                   '''
-Position: ${position.name}
-Focus area: ${focusArea.name}
-Duration: 1 to 60 minutes.
-''',
+      Position: ${position.fullName}
+      Focus area: ${focusArea.fullName}
+      Duration: 1 to 60 minutes.
+      ''',
             },
           ],
           'provider': {'require_parameters': true},
           'response_format': _responseFormat,
         },
       );
+      // final response = await _dio.post<String>(
+      //   ApiConfig.endpoint,
+      //   options: Options(
+      //     responseType: ResponseType.plain,
+      //     headers: {
+      //       'Authorization': 'Bearer ${ApiConfig.apiKey}',
+      //       'Content-Type': 'application/json',
+      //     },
+      //   ),
+      //   data: {
+      //     'model': ApiConfig.modelName,
+      //     'messages': [
+      //       {'role': 'user', 'content': 'Say hello.'},
+      //     ],
+      //   },
+      // );
+
+      debugPrint(response.data);
 
       final body = jsonDecode(response.data ?? '');
 
@@ -79,7 +96,9 @@ Duration: 1 to 60 minutes.
       }
 
       throw const FormatException('Invalid API response');
-    } on FormatException {
+    } on DioException {
+      rethrow;
+    } on FormatException catch (e) {
       throw const InvalidResponseException();
     }
   }

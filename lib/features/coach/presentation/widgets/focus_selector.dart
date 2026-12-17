@@ -24,7 +24,7 @@ class FocusSelector extends StatelessWidget {
         border: OutlineInputBorder(),
       ),
       items: FocusArea.values.map((focus) {
-        return DropdownMenuItem(value: focus, child: Text(focus.name));
+        return DropdownMenuItem(value: focus, child: Text(focus.fullName));
       }).toList(),
       onChanged: enabled
           ? (value) {

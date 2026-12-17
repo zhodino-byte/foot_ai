@@ -20,7 +20,7 @@ class PositionSelecter extends StatelessWidget {
       runSpacing: 8,
       children: FootballPosition.values.map((position) {
         return ChoiceChip(
-          label: Text(position.name),
+          label: Text(position.code),
           selected: selected == position,
           onSelected: enabled
               ? (isSelected) {

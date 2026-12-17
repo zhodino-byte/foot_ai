@@ -8,7 +8,7 @@ class CoachLocalDataSource {
 
   const CoachLocalDataSource(this._sharedPreferences);
 
-  static const String _keyPrefix = "saved_drill_v1_";
+  static const String _keyPrefix = "saved_drill_v2_";
 
   String _key(String id) => "$_keyPrefix$id";
 

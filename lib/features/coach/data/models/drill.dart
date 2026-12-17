@@ -61,9 +61,9 @@ class DrillModel {
   }
 
   static T _readEnum<T extends Enum>(List<T> values, dynamic value) {
-    for (final value in values) {
-      if (value.name == value) {
-        return value;
+    for (final item in values) {
+      if (item.name == value) {
+        return item;
       }
     }
 
