@@ -98,7 +98,7 @@ class CoachRemoteDataSource {
       throw const FormatException('Invalid API response');
     } on DioException {
       rethrow;
-    } on FormatException catch (e) {
+    } on FormatException {
       throw const InvalidResponseException();
     }
   }
